@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics Card Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        li {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #4a5568;
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #718096;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .highlight h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .highlight p, .highlight li {
+            color: white;
+        }
+
+        .gpu-visual {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gpu-visual::before {
+            content: "GPU";
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.2);
+            position: absolute;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 8</div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Graphics Cards</h1>
+            <p class="subtitle">Understanding the Power Behind Modern Computing</p>
+            <div class="gpu-visual"></div>
+        </div>
+
+        <!-- Slide 2: What is a Graphics Card -->
+        <div class="slide">
+            <h2>What is a Graphics Card?</h2>
+            <p>A graphics card (GPU - Graphics Processing Unit) is a specialized electronic circuit designed to rapidly manipulate and alter memory to accelerate the creation of images.</p>
+            <ul>
+                <li>Dedicated hardware for rendering graphics</li>
+                <li>Parallel processing architecture</li>
+                <li>Essential for gaming, video editing, and 3D rendering</li>
+                <li>Increasingly important for AI and machine learning</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Key Components -->
+        <div class="slide">
+            <h2>Key Components</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>GPU Chip</h3>
+                    <p>The main processor containing thousands of cores for parallel computation</p>
+                </div>
+                <div class="card">
+                    <h3>VRAM</h3>
+                    <p>Video RAM stores textures, frame buffers, and other graphics data</p>
+                </div>
+                <div class="card">
+                    <h3>Cooling System</h3>
+                    <p>Fans and heatsinks prevent overheating during intensive tasks</p>
+                </div>
+                <div class="card">
+                    <h3>Power Connectors</h3>
+                    <p>Deliver additional power beyond what the PCIe slot provides</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Major Manufacturers -->
+        <div class="slide">
+            <h2>Major Manufacturers</h2>
+            <h3>NVIDIA</h3>
+            <ul>
+                <li>GeForce RTX series for gaming</li>
+                <li>RTX technology with ray tracing</li>
+                <li>CUDA cores for parallel processing</li>
+            </ul>
+            <h3>AMD</h3>
+            <ul>
+                <li>Radeon RX series</li>
+                <li>RDNA architecture</li>
+                <li>Competitive pricing and performance</li>
+            </ul>
+            <h3>Intel</h3>
+            <ul>
+                <li>Arc series (newer entry to discrete GPU market)</li>
+                <li>Integrated graphics in CPUs</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Performance Metrics -->
+        <div class="slide">
+            <h2>Performance Metrics</h2>
+            <div class="highlight">
+                <h3>Key Specifications to Consider</h3>
+                <ul>
+                    <li><strong>CUDA/Stream Processors:</strong> Number of processing cores</li>
+                    <li><strong>Clock Speed:</strong> Measured in MHz or GHz</li>
+                    <li><strong>Memory Size:</strong> 4GB, 8GB, 12GB, 16GB, 24GB+</li>
+                    <li><strong>Memory Bandwidth:</strong> Speed of data transfer</li>
+                    <li><strong>TDP:</strong> Thermal Design Power (power consumption)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Use Cases -->
+        <div class="slide">
+            <h2>Use Cases</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Gaming</h3>
+                    <p>High frame rates, realistic graphics, and smooth gameplay at various resolutions</p>
+                </div>
+                <div class="card">
+                    <h3>Content Creation</h3>
+                    <p>Video editing, 3D modeling, animation, and graphic design acceleration</p>
+                </div>
+                <div class="card">
+                    <h3>AI & Machine Learning</h3>
+                    <p>Training neural networks, deep learning, and data processing</p>
+                </div>
+                <div class="card">
+                    <h3>Cryptocurrency Mining</h3>
+                    <p>Parallel processing for blockchain calculations and validation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Modern Technologies -->
+        <div class="slide">
+            <h2>Modern Technologies</h2>
+            <h3>Ray Tracing</h3>
+            <p>Realistic lighting simulation that traces the path of light rays for photorealistic graphics</p>
+            
+            <h3>DLSS / FSR</h3>
+            <p>AI-powered upscaling technologies that boost performance while maintaining visual quality</p>
+            
+            <h3>DirectX 12 / Vulkan</h3>
+            <p>Modern graphics APIs that enable better hardware utilization and performance</p>
+            
+            <h3>PCIe 4.0 / 5.0</h3>
+            <p>High-speed data transfer between GPU and CPU for reduced bottlenecks</p>
+        </div>
+
+        <!-- Slide 8: Future Trends -->
+        <div class="slide">
+            <h2>Future Trends</h2>
+            <div class="highlight">
+                <ul>
+                    <li><strong>Increased AI Integration:</strong> More dedicated AI cores for enhanced performance</li>
+                    <li><strong>Higher Efficiency:</strong> Better performance per watt with advanced manufacturing</li>
+                    <li><strong>8K Gaming:</strong> Support for ultra-high resolution gaming experiences</li>
+                    <li><strong>Cloud Gaming:</strong> Server-side GPU rendering streamed to devices</li>
+                    <li><strong>Chiplet Design:</strong> Modular GPU architecture for better scalability</li>
+                    <li><strong>Advanced Cooling:</strong> Liquid cooling and innovative thermal solutions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Update counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Update progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
